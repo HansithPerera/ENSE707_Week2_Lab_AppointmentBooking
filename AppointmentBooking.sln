@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37502.11 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentBooking", "AppointmentBooking\AppointmentBooking.csproj", "{16713EEF-DF90-416E-A781-114B84747F0A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AppointmentBooking.Tests", "AppointmentBooking.Tests\AppointmentBooking.Tests.csproj", "{51EDC19C-16CF-4749-8DDE-46373DEA6C6D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16713EEF-DF90-416E-A781-114B84747F0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16713EEF-DF90-416E-A781-114B84747F0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16713EEF-DF90-416E-A781-114B84747F0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16713EEF-DF90-416E-A781-114B84747F0A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51EDC19C-16CF-4749-8DDE-46373DEA6C6D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51EDC19C-16CF-4749-8DDE-46373DEA6C6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51EDC19C-16CF-4749-8DDE-46373DEA6C6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51EDC19C-16CF-4749-8DDE-46373DEA6C6D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C28E3070-E817-45C7-AFB5-60CCE5D708E8}
+	EndGlobalSection
+EndGlobal
