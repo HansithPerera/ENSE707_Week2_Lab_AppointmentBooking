@@ -1,4 +1,4 @@
-﻿using ENSE707.Week2.AppointmentBooking;
+﻿using AppointmentBooking;
 [TestClass]
 public class AppointmentBookingServiceTests
 {
