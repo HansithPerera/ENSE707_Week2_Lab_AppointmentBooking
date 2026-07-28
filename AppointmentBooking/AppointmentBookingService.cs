@@ -2,31 +2,39 @@
 
 public class AppointmentBookingService
 {
-    // The BookingService is now a thin coordinator. All the rules about
-    // slots and validity live in Doctor and AppointmentRequest.
     public BookingResult BookAppointment(AppointmentRequest request)
     {
-        // Defensive null check even though AppointmentRequest's constructor
-        // validates its inputs - the request object itself could still be null.
         if (request == null)
-            return new BookingResult(false, "Appointment request is missing.");
+            return new BookingResult(false, "Appointment request is missing. Please provide patient, doctor, and requested date.");
 
-        // Delegate the "does this doctor have a slot?" check to the Doctor class.
+        // NEW: verify the patient has a valid ID before proceeding.
+        // This is a defensive check; Patient constructor already enforces it.
+        if (string.IsNullOrWhiteSpace(request.Patient.Id))
+        {
+            return new BookingResult(
+                false,
+                "Booking cannot proceed because the patient does not have a valid ID. Please check the patient record and try again.");
+        }
+
         if (!request.Doctor.HasAvailableSlot())
         {
             return new BookingResult(
                 false,
-                $"Appointment cannot be booked because {request.Doctor.FullName} has no available slots.");
+                $"Appointment cannot be booked because {request.Doctor.FullName} has no available slots. Please choose another doctor or a later date.");
         }
 
-        // Delegate the actual slot reservation to the Doctor class.
-        // Doctor.ReserveSlot() enforces the rules internally.
+        // NEW: check the doctor has not hit the daily maximum.
+        if (!request.Doctor.HasDailyCapacity())
+        {
+            return new BookingResult(
+                false,
+                $"Appointment cannot be booked because {request.Doctor.FullName} has reached the daily appointment limit. Please book for another day.");
+        }
+
         request.Doctor.ReserveSlot();
 
-        // On success, build a friendly message using the patient's display name
-        // (preferred name if set, legal name otherwise).
         return new BookingResult(
             true,
-            $"Appointment booked successfully for {request.Patient.DisplayName} with {request.Doctor.FullName}.");
+            $"Appointment booked successfully for {request.Patient.DisplayName} with {request.Doctor.FullName} on {request.RequestedDate:dd MMM yyyy}.");
     }
 }
