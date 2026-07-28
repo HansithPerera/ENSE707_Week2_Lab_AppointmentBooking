@@ -101,4 +101,65 @@ public class AppointmentBookingServiceTests
         BookingResult result = service.BookAppointment(request);
         StringAssert.Contains(result.Message, "no available slots");
     }
+    [TestMethod]
+    public void BookAppointment_WhenRequestedDateIsToday_ThrowsException()
+    {
+        var doctor = new Doctor("D001", "Dr Mark", 2);
+        var patient = new Patient("P001", "Diana William");
+
+        Assert.ThrowsException<ArgumentException>(() =>
+            new AppointmentRequest(patient, doctor, DateTime.Today));
+    }
+
+    [TestMethod]
+    public void BookAppointment_WhenRequestedDateIsTomorrow_ReturnsSuccess()
+    {
+        var doctor = new Doctor("D001", "Dr Mark", 2);
+        var patient = new Patient("P001", "Diana William");
+        var request = new AppointmentRequest(patient, doctor, DateTime.Today.AddDays(1));
+        var service = new AppointmentBookingService();
+
+        BookingResult result = service.BookAppointment(request);
+
+        Assert.IsTrue(result.Success);
+    }
+
+    [TestMethod]
+    public void BookAppointment_MessageIncludesDoctorName()
+    {
+        var doctor = new Doctor("D001", "Dr Mark", 2);
+        var patient = new Patient("P001", "Diana William");
+        var request = new AppointmentRequest(patient, doctor, DateTime.Today.AddDays(1));
+        var service = new AppointmentBookingService();
+
+        BookingResult result = service.BookAppointment(request);
+
+        StringAssert.Contains(result.Message, "Dr Mark");
+    }
+
+    [TestMethod]
+    public void BookAppointment_MessageIncludesPatientDisplayName()
+    {
+        var doctor = new Doctor("D001", "Dr Mark", 2);
+        var patient = new Patient("P001", "Diana William", "Aroha");
+        var request = new AppointmentRequest(patient, doctor, DateTime.Today.AddDays(1));
+        var service = new AppointmentBookingService();
+
+        BookingResult result = service.BookAppointment(request);
+
+        StringAssert.Contains(result.Message, "Aroha");
+    }
+
+    [TestMethod]
+    public void BookAppointment_WhenBookingFails_SlotCountUnchanged()
+    {
+        var doctor = new Doctor("D001", "Dr Mark", 0);
+        var patient = new Patient("P001", "Diana William");
+        var request = new AppointmentRequest(patient, doctor, DateTime.Today.AddDays(1));
+        var service = new AppointmentBookingService();
+
+        service.BookAppointment(request);
+
+        Assert.AreEqual(0, doctor.AvailableSlots);
+    }
 }
